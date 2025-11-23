@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream Dough - Admin Dashboard</title>
+    <link rel="stylesheet" href="css/admin-style.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-container">
+                <span class="logo-icon">🍰</span>
+                <div>
+                    <h2>Dream Dough</h2>
+                    <p>Admin Panel</p>
+                </div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="dashboard">
+                <span class="icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-section="menu">
+                <span class="icon">🍰</span>
+                <span>Menu Items</span>
+            </a>
+            <a href="#" class="nav-item" data-section="orders">
+                <span class="icon">📋</span>
+                <span>Pre-Orders</span>
+            </a>
+            <a href="#" class="nav-item" data-section="analytics">
+                <span class="icon">📈</span>
+                <span>Analytics</span>
+            </a>
+            <a href="#" class="nav-item" data-section="settings">
+                <span class="icon">⚙️</span>
+                <span>Setings</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button id="logoutBtn" class="logout-btn">🚪 Logout</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <h1 id="pageTitle">Dashboard Overview</h1>
+            </div>
+            <div class="header-right">
+                <span class="user-info" id="userEmail">Admin</span>
+                <div class="user-avatar">👤</div>
+            </div>
+        </header>
+
+<!-- Dashboard Section -->
+<section id="dashboard" class="content-section active">
+    <div class="dashboard-container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📋</div>
+                <h3>Pending Orders</h3>
+                <p class="stat-number" id="pendingOrders">0</p>
+                <p class="stat-label">Awaiting Confirmation</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <h3>Confirmed Orders</h3>
+                <p class="stat-number" id="confirmedOrders">0</p>
+                <p class="stat-label">This Month</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <h3>Total Revenue</h3>
+                <p class="stat-number">₱<span id="totalRevenue">0</span></p>
+                <p class="stat-label">This Month</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🰰</div>
+                <h3>Menu Items</h3>
+                <p class="stat-number" id="totalProducts">0</p>
+                <p class="stat-label">In Catalog</p>
+            </div>
+        </div>
+
+        <!-- NEW: Split Dashboard Layout -->
+        <div class="dashboard-split">
+            <!-- Recent Orders - Left Side -->
+            <div class="recent-section">
+                <h3>Recent Pre-Orders</h3>
+                <div id="recentOrdersList" class="orders-list">
+                    <p class="empty-message">Loading orders...</p>
+                </div>
+            </div>
+
+            <!-- Website Preview - Right Side -->
+            <div class="preview-section">
+                <h3>
+                    <span>🌐 Live Website Preview</span>
+                    <div class="preview-controls">
+                        <button onclick="refreshPreview()" title="Refresh Preview">🔄</button>
+                        <button onclick="openWebsite()" title="Open in New Tab">🔗</button>
+                    </div>
+                </h3>
+                <div class="website-preview-frame">
+                    <iframe id="websitePreview" src="index.html" title="Dream Dough Website Preview"></iframe>
+                </div>
+                
+                <!-- Mobile Button (shows only on mobile) -->
+                <a href="index.html" target="_blank" class="preview-mobile-button">
+                    <span class="icon">🰰</span>
+                    <span class="title">View Dream Dough</span>
+                    <span class="subtitle">See your live website →</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <!-- Menu Items Section -->
+        <section id="menu" class="content-section">
+            <div class="section-header">
+                <button class="btn-primary" id="addProductBtn">+ Add New Item</button>
+            </div>
+
+            <div class="filters">
+                <input type="text" id="productSearch" placeholder="Search menu items..." class="search-box">
+                <select id="categoryFilter" class="filter-select">
+                    <option value="">All Categories</option>
+                    <option value="cakes">Cakes</option>
+                    <option value="cookies">Cookies</option>
+                    <option value="cupcakes">Cupcakes</option>
+                    <option value="breads">Breads</option>
+                </select>
+            </div>
+
+            <div id="productsList" class="products-table">
+                <p class="empty-message">Loading menu items...</p>
+            </div>
+        </section>
+
+        <!-- Pre-Orders Section -->
+        <section id="orders" class="content-section">
+            <div class="section-header">
+            </div>
+
+            <div class="filters">
+                <select id="orderFilter" class="filter-select">
+                    <option value="">All Orders</option>
+                    <option value="pending">Pending Review</option>
+                    <option value="confirmed">Confirmed</option>
+                    <option value="adjustment">Needs Adjustment</option>
+                    <option value="completed">Completed</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <div id="ordersList" class="orders-table">
+                <p class="empty-message">Loading pre-orders...</p>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics" class="content-section">
+            <div class="section-header">
+            </div>
+
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <h3>📊 Sales by Category</h3>
+                    <div id="categorySales" class="chart-placeholder">
+                        <p>Category breakdown will appear here</p>
+                    </div>
+                </div>
+                <div class="analytics-card">
+                    <h3>📈 Monthly Trends</h3>
+                    <div id="monthlySales" class="chart-placeholder">
+                        <p>Monthly sales trend will appear here</p>
+                    </div>
+                </div>
+                <div class="analytics-card">
+                    <h3>⭐ Top Menu Items</h3>
+                    <div id="topProducts" class="top-products-list">
+                        <p>Top performing items will appear here</p>
+                    </div>
+                </div>
+                <div class="analytics-card">
+                    <h3>📅 Order Summary</h3>
+                    <div id="customerSummary" class="summary-list">
+                        <p>Order data will appear here</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings" class="content-section">
+            <div class="settings-grid">
+                <!-- Business Information -->
+                <div class="settings-card">
+                    <h3>
+                        <span><span class="icon">🏢</span> Business Information</span>
+                    </h3>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="businessEmail" value="dreamdoughph@gmail.com" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="businessPhone" value="09206171784" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Business Address</label>
+                        <textarea id="businessAddress" class="form-input" rows="3">Angono, Calabarzon, Philippines</textarea>
+                    </div>
+                    <div class="settings-actions">
+                        <button class="btn-primary" onclick="saveBusinessSettings()">Save Changes</button>
+                    </div>
+                </div>
+
+                <!-- Store Hours - SIMPLIFIED -->
+                <div class="settings-card">
+                    <h3>
+                        <span><span class="icon">🕐</span> Store Hours</span>
+                        <div class="settings-header-actions">
+                            <button class="btn-settings-action btn-add" onclick="openEditHoursModal()">✏️ Edit Hours</button>
+                        </div>
+                    </h3>
+                    <div id="storeHoursDisplay" class="hours-display empty">
+                        No store hours set yet
+                    </div>
+                </div>
+
+                <!-- Social Media Links -->
+                <div class="settings-card">
+                    <h3>
+                        <span><span class="icon">📱</span> Social Media</span>
+                        <div class="settings-header-actions">
+                            <button class="btn-settings-action btn-add" onclick="openAddSocialModal()">+ Add Social</button>
+                        </div>
+                    </h3>
+                    <div id="socialLinksList" class="social-links-list">
+                        <div class="empty-state">
+                            <span class="icon">📱</span>
+                            <p>No social media links added yet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Security -->
+                <div class="settings-card">
+                    <h3>
+                        <span><span class="icon">🔒</span> Account Security</span>
+                    </h3>
+                    <div class="form-group">
+                        <label>Current Password</label>
+                        <input type="password" id="currentPassword" placeholder="Enter current password" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>New Password</label>
+                        <input type="password" id="newPassword" placeholder="Enter new password" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm New Password</label>
+                        <input type="password" id="confirmPassword" placeholder="Confirm new password" class="form-input">
+                    </div>
+                    <div class="settings-actions">
+                        <button class="btn-primary" onclick="changePassword()">Update Password</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Store Hours Modal - SIMPLIFIED -->
+        <div id="hoursModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeHoursModal()">✕</span>
+                <h2>Edit Store Hours</h2>
+                <form id="hoursForm" onsubmit="handleHoursSubmit(event)">
+                    <div class="form-group">
+                        <label>Store Hours</label>
+                        <textarea id="storeHoursText" class="form-input" rows="6" placeholder="Example:
+        Mon - Sat: 8AM - 10PM
+        Sunday: 9AM - 9PM"></textarea>
+                        <small style="color: var(--light-brown); display: block; margin-top: 0.5rem;">
+                            Type your store hours exactly as you want them to appear on your website.
+                        </small>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="closeHoursModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Hours</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Social Media Modal -->
+        <div id="socialModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeSocialModal()">✕</span>
+                <h2 id="socialModalTitle">Add Social Media</h2>
+                <form id="socialForm" onsubmit="handleSocialSubmit(event)">
+                    <div class="form-group">
+                        <label>Platform</label>
+                        <select id="socialPlatform" required class="form-input">
+                            <option value="">Select Platform</option>
+                            <option value="Facebook">📘 Facebook</option>
+                            <option value="Instagram">📷 Instagram</option>
+                            <option value="Twitter">🐦 Twitter / X</option>
+                            <option value="TikTok">🎵 TikTok</option>
+                            <option value="YouTube">📺 YouTube</option>
+                            <option value="LinkedIn">💼 LinkedIn</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Profile URL</label>
+                        <input type="url" id="socialUrl" required class="form-input" placeholder="https://facebook.com/dreamdoughph">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="closeSocialModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Link</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Menu Item Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeProductModal()">✕</span>
+            <h2 id="modalTitle">Add New Menu Item</h2>
+            <form id="productForm" onsubmit="handleProductSubmit(event)">
+                <div class="form-group">
+                    <label>Item Name</label>
+                    <input type="text" id="productName" required class="form-input" placeholder="e.g., Chocolate Dream Cake">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="productDescription" required class="form-input" placeholder="Describe your menu item"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="productCategory" required class="form-input">
+                            <option value="">Select Category</option>
+                            <option value="cakes">Cakes</option>
+                            <option value="cookies">Cookies</option>
+                            <option value="cupcakes">Cupcakes</option>
+                            <option value="breads">Breads</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Price (₱)</label>
+                        <input type="number" id="productPrice" required step="0.01" class="form-input" placeholder="1299">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="url" id="productImage" class="form-input" placeholder="https://example.com/image.jpg">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeProductModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Item</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Review Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeOrderModal()">✕</span>
+            <h2>Pre-Order Review</h2>
+            <form id="orderForm" onsubmit="handleOrderSubmit(event)">
+                <div class="form-group">
+                    <label>Order ID</label>
+                    <input type="text" id="orderId" readonly class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Customer Name</label>
+                    <input type="text" id="customerName" readonly class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Order Items</label>
+                    <textarea id="orderItems" readonly class="form-input"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Total Amount</label>
+                    <input type="text" id="orderAmount" readonly class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="orderStatus" class="form-input">
+                        <option value="pending">Pending Review</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="adjustment">Needs Adjustment</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Admin Notes / Special Requests</label>
+                    <textarea id="orderNotes" class="form-input" placeholder="Add notes about adjustments or special requests..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeOrderModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Update Order</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-analytics-compat.js"></script>
+
+    <!-- Config and Admin JS -->
+    <script src="js/firebase-config.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
